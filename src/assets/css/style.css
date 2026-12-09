@@ -2,13 +2,17 @@
   --white: #fff;
   --ink: #111;
   --muted: #51434a;
-  --pink: #bd1257;
-  --pink-dark: #930e40;
-  --pink-line: #f2a6c3;
-  --blush: #fff0f5;
+  --rose: #c98491;
+  --rose-soft: #d9a0aa;
+  --rose-text: #974b5c;
+  --rose-dark: #753c49;
+  --rose-line: #dfb6bf;
+  --rose-shadow: rgb(117 60 73 / 0.12);
+  --blush: #fff5f7;
+  --blush-deep: #f5dfe4;
   --divider: #e5e5e5;
-  --button-pink: linear-gradient(180deg, #ffdaea, #f48db6);
-  --button-strong: linear-gradient(180deg, #ca175e, #a71250);
+  --button-rose: linear-gradient(180deg, var(--blush-deep), var(--rose-soft));
+  --button-strong: linear-gradient(180deg, var(--rose-text), var(--rose-dark));
   --heading-font: "GFS Didot", Georgia, serif;
   --script-font: "Bonheur Royale", "Brush Script MT", cursive;
   --body-font: "Montserrat", Arial, sans-serif;
@@ -40,15 +44,15 @@ h2 { font-size: clamp(2rem, 3.4vw, 3.6rem); }
 h3 { font-size: 1.5rem; }
 
 a {
-  color: var(--pink);
+  color: var(--rose-text);
 }
 
 a:hover {
-  color: var(--pink-dark);
+  color: var(--rose-dark);
 }
 
 :focus-visible {
-  outline: 3px solid var(--pink-dark);
+  outline: 3px solid var(--rose-dark);
   outline-offset: 4px;
 }
 
@@ -92,8 +96,8 @@ button, input, select, textarea {
   padding: 0.65em 1.4em;
   border: 1px solid transparent;
   border-radius: 0.8em;
-  background: var(--button-pink);
-  box-shadow: 0 1px 1px #930e4040;
+  background: var(--button-rose);
+  box-shadow: 0 1px 1px var(--rose-shadow);
   color: var(--ink);
   font-weight: 700;
   line-height: 1.3;
@@ -104,7 +108,7 @@ button, input, select, textarea {
 
 .cta1:hover,
 .service-card .btn:hover {
-  background: linear-gradient(180deg, #ffcce2, #f07ba9);
+  background: linear-gradient(180deg, var(--rose-soft), var(--rose));
   color: var(--ink);
 }
 
@@ -112,7 +116,7 @@ button, input, select, textarea {
 .site-header {
   position: relative;
   z-index: 2;
-  border-bottom: 1px solid var(--pink-line);
+  border-bottom: 1px solid var(--rose-line);
   background: var(--white);
 }
 
@@ -127,6 +131,11 @@ button, input, select, textarea {
 
 .logo {
   justify-self: start;
+}
+
+.logo img,
+.footer-about img {
+  filter: saturate(0.35);
 }
 
 .logo img {
@@ -166,7 +175,7 @@ button, input, select, textarea {
 .main-nav a[aria-current="page"],
 .header-phone a:hover,
 .site-footer a:hover {
-  color: var(--pink);
+  color: var(--rose-text);
 }
 
 .main-nav .cta1,
@@ -177,7 +186,7 @@ button, input, select, textarea {
 
 .main-nav .cta1:hover,
 .main-nav .cta1[aria-current="page"] {
-  background: var(--pink-dark);
+  background: var(--rose-dark);
   color: var(--white);
 }
 
@@ -195,7 +204,7 @@ button, input, select, textarea {
 }
 
 .phone-icon {
-  color: var(--pink);
+  color: var(--rose-text);
   font-size: 1.25em;
   margin-inline-end: 0.25em;
 }
@@ -205,11 +214,11 @@ button, input, select, textarea {
   width: 0.9em;
   height: 0.9em;
   margin-inline-end: 0.55em;
-  border: 2px solid var(--pink);
+  border: 2px solid var(--rose-text);
   border-radius: 32%;
   background:
-    radial-gradient(circle, transparent 23%, var(--pink) 25% 39%, transparent 42%),
-    radial-gradient(circle at 81% 19%, var(--pink) 0 10%, transparent 12%);
+    radial-gradient(circle, transparent 23%, var(--rose-text) 25% 39%, transparent 42%),
+    radial-gradient(circle at 81% 19%, var(--rose-text) 0 10%, transparent 12%);
   vertical-align: -0.12em;
   content: "";
 }
@@ -226,29 +235,25 @@ button, input, select, textarea {
 /* Homepage */
 .section-kicker,
 .section-tag {
-  color: var(--pink);
+  color: var(--rose-text);
   font: 700 0.88rem/1.4 var(--body-font);
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
 .home-hero {
-  --hero-image: url("/assets/images/hero-background-image-white-bg.png");
-  background:
-    linear-gradient(to top, var(--white), transparent 12%),
-    var(--hero-image) 49% center / cover no-repeat,
-    var(--blush);
+  background: var(--white);
 }
 
 .hero-inner {
   display: flex;
-  align-items: center;
-  min-height: clamp(26rem, 45vw, 42rem);
-  padding-block: 2.25rem 5rem;
+  justify-content: center;
+  padding-block: clamp(2.75rem, 5.5vw, 5.25rem);
+  text-align: center;
 }
 
 .hero-copy {
-  width: min(40%, 32rem);
+  width: min(100%, 36rem);
   font-size: clamp(1rem, 1.87vw, 1.7rem);
   line-height: 1.38;
 }
@@ -259,7 +264,8 @@ button, input, select, textarea {
 }
 
 .hero-copy > p:not(.section-kicker):not(:last-child) {
-  max-width: 30ch;
+  max-width: 35ch;
+  margin-inline: auto;
 }
 
 .hero-copy h1 {
@@ -269,7 +275,7 @@ button, input, select, textarea {
 }
 
 .script-accent {
-  color: var(--pink);
+  color: var(--rose-text);
   font: 400 1.52em/0.94 var(--script-font);
 }
 
@@ -307,7 +313,7 @@ button, input, select, textarea {
 .home-services .section-kicker::after {
   width: clamp(2rem, 8.5vw, 6rem);
   height: 1px;
-  background: var(--pink-line);
+  background: var(--rose-line);
   content: "";
 }
 
@@ -345,6 +351,7 @@ button, input, select, textarea {
   left: 50%;
   transform: translateX(-50%);
   mix-blend-mode: multiply;
+  filter: saturate(0.35);
 }
 
 .home-services .col img[src$="/special-events.png"] {
@@ -353,7 +360,7 @@ button, input, select, textarea {
 
 .home-services .col h3 {
   margin-bottom: 0.38rem;
-  color: var(--pink);
+  color: var(--rose-text);
   font: 700 clamp(0.85rem, 1.75vw, 1.62rem)/1.2 var(--body-font);
   text-transform: uppercase;
 }
@@ -379,15 +386,17 @@ button, input, select, textarea {
   width: 0.52em;
   height: 0.52em;
   margin-inline: 0.2em;
-  border-top: 2px solid var(--pink);
-  border-right: 2px solid var(--pink);
+  border-top: 2px solid var(--rose-text);
+  border-right: 2px solid var(--rose-text);
   transform: rotate(45deg);
   content: "";
 }
 
 .home-about {
   --case-image: url("/assets/images/carrano-glam-white-bg-makeup-case.png");
-  border-block: 1px solid var(--pink-line);
+  position: relative;
+  isolation: isolate;
+  border-block: 1px solid var(--rose-line);
   background: var(--white);
 }
 
@@ -398,7 +407,12 @@ button, input, select, textarea {
   padding-block: 1.1rem;
 }
 
-.home-about {
+.home-about::before {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  filter: saturate(0.55);
+  content: "";
   background-image: linear-gradient(90deg, var(--white) 31%, transparent 53%), var(--case-image);
   background-position: right center;
   background-size: 100% 100%, auto 100%;
@@ -422,8 +436,8 @@ button, input, select, textarea {
   padding-block: clamp(1.25rem, 2.4vw, 2.2rem);
   background:
     radial-gradient(ellipse at 28% -75%, #fff8 54%, transparent 65%),
-    radial-gradient(ellipse at 91% 170%, #f9c5db80 32%, transparent 41%),
-    linear-gradient(110deg, #fde1ee, var(--blush) 54%, #fbd7e7);
+    radial-gradient(ellipse at 91% 170%, rgb(217 160 170 / 0.35) 32%, transparent 41%),
+    linear-gradient(110deg, var(--blush-deep), var(--blush) 54%, var(--blush-deep));
 }
 
 .cta-band-inner {
@@ -458,7 +472,7 @@ button, input, select, textarea {
 .top-section > .about-values,
 .top-section > .services-list {
   background: var(--blush);
-  border-top: 1px solid var(--pink-line);
+  border-top: 1px solid var(--rose-line);
 }
 
 .top-section > .section-one-column .section-inner-container {
@@ -493,16 +507,16 @@ button, input, select, textarea {
 .service-card,
 .top-section > .section-two-column .col {
   padding: clamp(1.25rem, 3.1vw, 2.2rem);
-  border: 1px solid var(--pink-line);
+  border: 1px solid var(--rose-line);
   border-radius: 1rem;
   background: var(--white);
-  box-shadow: 0 0.4rem 1.5rem #930e400d;
+  box-shadow: 0 0.4rem 1.5rem var(--rose-shadow);
 }
 
 .service-card h2,
 .service-card h3 {
   margin-bottom: 0.65rem;
-  color: var(--pink);
+  color: var(--rose-text);
 }
 
 .service-card p + p,
@@ -541,7 +555,7 @@ button, input, select, textarea {
   min-height: 44px;
   margin-bottom: 1.2rem;
   padding: 0.7rem 0.8rem;
-  border: 1px solid #a77b8c;
+  border: 1px solid var(--rose-text);
   border-radius: 0.5rem;
   background: var(--white);
   color: var(--ink);
@@ -575,7 +589,7 @@ button, input, select, textarea {
 }
 
 .footer-container > div + div {
-  border-left: 1px solid var(--pink-line);
+  border-left: 1px solid var(--rose-line);
 }
 
 .footer-about {
@@ -590,7 +604,7 @@ button, input, select, textarea {
 
 .footer-container h4 {
   margin-bottom: 0.4rem;
-  color: var(--pink);
+  color: var(--rose-text);
   font: 700 0.9rem/1.3 var(--body-font);
 }
 
@@ -606,7 +620,7 @@ button, input, select, textarea {
   width: min(94%, 87rem);
   margin: 1rem auto 0;
   padding: 0.55rem 0 0.75rem;
-  border-top: 1px solid var(--pink-line);
+  border-top: 1px solid var(--rose-line);
   color: var(--muted);
   text-align: center;
 }
@@ -630,9 +644,9 @@ button, input, select, textarea {
     position: absolute;
     inset: 100% 0 auto;
     padding: 0.65rem 5% 1rem;
-    border-bottom: 1px solid var(--pink-line);
+    border-bottom: 1px solid var(--rose-line);
     background: var(--white);
-    box-shadow: 0 0.75rem 1.25rem #930e401a;
+    box-shadow: 0 0.75rem 1.25rem var(--rose-shadow);
   }
 
   .main-nav ul {
@@ -658,7 +672,7 @@ button, input, select, textarea {
     border: 0;
     border-radius: 0.5rem;
     background: var(--blush);
-    color: var(--pink);
+    color: var(--rose-text);
     cursor: pointer;
   }
 
@@ -685,6 +699,7 @@ button, input, select, textarea {
     position: fixed;
     z-index: 3;
     inset: auto 0 0;
+    font-variant-emoji: text;
     padding: 0.8rem 0.5rem calc(0.8rem + env(safe-area-inset-bottom));
     background: var(--button-strong);
     color: var(--white);
@@ -694,7 +709,7 @@ button, input, select, textarea {
   }
 
   .mobile-call-button:hover {
-    background: var(--pink-dark);
+    background: var(--rose-dark);
     color: var(--white);
   }
 
@@ -703,23 +718,7 @@ button, input, select, textarea {
     outline-offset: -5px;
   }
 
-  .hero-inner {
-    min-height: 23rem;
-  }
-
-  .home-hero {
-    background:
-      linear-gradient(to top, var(--white), transparent 12%),
-      linear-gradient(90deg, #fff 25%, #fff9 37%, transparent 55%),
-      var(--hero-image) 79% center / cover no-repeat,
-      var(--blush);
-  }
-
-  .hero-copy {
-    width: 43%;
-  }
-
-  .home-about {
+  .home-about::before {
     background-size: 100% 100%, 66% auto;
     background-position: right bottom;
   }
@@ -730,27 +729,17 @@ button, input, select, textarea {
     width: 90%;
   }
 
-  .home-hero,
-  .home-about {
-    background: var(--white);
+  .home-about::before {
+    content: none;
   }
 
-  .home-hero::after,
   .home-about::after {
     display: block;
+    filter: saturate(0.55);
     width: 100%;
     content: "";
   }
 
-  .home-hero::after {
-    height: clamp(11rem, 52vw, 20rem);
-    background:
-      linear-gradient(to bottom, var(--white), transparent 15%),
-      linear-gradient(to top, var(--white), transparent 13%),
-      var(--hero-image) right center / cover no-repeat;
-  }
-
-  .hero-inner,
   .home-about .section-inner-container {
     display: block;
     min-height: 0;
@@ -758,13 +747,8 @@ button, input, select, textarea {
     text-align: center;
   }
 
-  .hero-copy,
   .home-about .section-inner-container > div {
     width: min(100%, 28rem);
-    margin-inline: auto;
-  }
-
-  .hero-copy > p:not(.section-kicker):not(:last-child) {
     margin-inline: auto;
   }
 
