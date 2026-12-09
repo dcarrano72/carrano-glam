@@ -2,17 +2,17 @@
         <div class="header-container">
             <!-- Logo -->
             <a href="/" class="logo">
-                <img src="/assets/images/carrano-glam-logo-update-with-cg.png" alt="Carrano Glam Logo">
+                <img src="/assets/images/carrano-glam-logo-white-bg.png" alt="Carrano Glam" width="1536" height="1024">
             </a>
 
 
             <!-- Navigation -->
             <nav class="main-nav" id="main-navigation">
             <ul>
-                <li><a href="/">Home</a></li>
-                <li><a href="/about/">About</a></li>
-                <li><a href="/services/">Services</a></li>
-                <li><a href="/book-now/">Book Now</a></li>
+                <li><a href="/"{% if page.url == '/' %} aria-current="page"{% endif %}>Home</a></li>
+                <li><a href="/about/"{% if page.url == '/about/' %} aria-current="page"{% endif %}>About</a></li>
+                <li><a href="/services/"{% if page.url == '/services/' %} aria-current="page"{% endif %}>Services</a></li>
+                <li><a href="/book-now/" class="cta1"{% if page.url == '/book-now/' %} aria-current="page"{% endif %}>Book Now</a></li>
             </ul>
             </nav>
 
@@ -20,7 +20,7 @@
             <div class="header-phone">
 
   <a href="tel:2038959036">
-    <span class="phone-icon">☎</span>
+    <span class="phone-icon" aria-hidden="true">☎</span>
     203-895-9036
   </a>
 
@@ -36,7 +36,7 @@
 </div>
 
             <!-- Hamburger (mobile) -->
-            <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+            <button class="nav-toggle" aria-label="Toggle navigation" aria-controls="main-navigation" aria-expanded="false">
             <span class="nav-toggle__line"></span>
             <span class="nav-toggle__line"></span>
             <span class="nav-toggle__line"></span>
