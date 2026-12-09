@@ -25,3 +25,28 @@ if (navToggle && siteHeader) {
     });
   });
 }
+
+const bookingForm = document.forms.namedItem("book-now");
+
+if (bookingForm) {
+  const name = bookingForm.elements.namedItem("name");
+  const phone = bookingForm.elements.namedItem("phone");
+  const email = bookingForm.elements.namedItem("email");
+  const contactHelp = document.getElementById("booking-contact-help");
+
+  name.addEventListener("input", () => name.setCustomValidity(""));
+  phone.addEventListener("input", () => phone.setCustomValidity(""));
+  email.addEventListener("input", () => phone.setCustomValidity(""));
+
+  bookingForm.addEventListener("submit", event => {
+    if (!name.value.trim()) {
+      event.preventDefault();
+      name.setCustomValidity("Please enter your name.");
+      name.reportValidity();
+    } else if (!phone.value.trim() && !email.value.trim()) {
+      event.preventDefault();
+      phone.setCustomValidity(contactHelp.textContent);
+      phone.reportValidity();
+    }
+  });
+}
